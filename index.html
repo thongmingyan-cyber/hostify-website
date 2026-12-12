@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostify Entertainment · Artists</title>
+<meta name="claude:search" content="Portfolio website of a live band and entertainment company, listing every singer and musician with photo, roles, Instagram and performance videos. Visitors filter artists by instrument, open an artist profile and book through WhatsApp. Deep wine red and gold, like the company logo. Also called an artist roster or talent directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: polished, warm, a little formal: a corporate-events entertainment house.
+   IDEA: a stage programme / artist roster card, printed in the logo's gold on wine velvet.
+   PICTURE: the artists' own photos in a tidy portrait grid; the gold HE logo crowns the top.
+   COLOUR and TYPE: wine #2a0e0a ground, brick #6e2219 bands, gold #d4ae5e accent; Cinzel (logo lettering) + Inter / Noto Sans SC.
+   LAYOUT: logo band, filter rows, portrait grid, performed-at list, contact band; artist page = portrait + facts + video row. No motion. */
+:root{color-scheme:dark;--bg:#24100c;--bg2:#3a1610;--brick:#6e2219;--ink:#f6ece2;--mute:#c9b4a4;--gold:#d4ae5e;--line:rgba(212,174,94,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:#24100c;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:6px}
+.brand b{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold)}
+nav{display:flex;gap:18px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover{color:var(--gold)}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0;color:var(--gold)}
+h2{font-size:clamp(26px,4vw,36px)}
+h2 small{display:block;font:500 15px/1.4 "Noto Sans SC",Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:0}
+.hero{background:radial-gradient(ellipse at 50% 30%,#8a2c1f 0%,var(--brick) 45%,#3a120c 100%);text-align:center;padding:clamp(36px,6vw,72px) 16px clamp(32px,5vw,56px)}
+.hero img{width:min(520px,88vw);margin:0 auto;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero p{max-width:620px;margin:22px auto 0;color:#f3dfcf;font-size:17px}
+.band{padding-block:clamp(36px,5vw,64px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters+.filters{margin-top:10px}
+.chip{font:500 14px/1 Inter,"Noto Sans SC",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0e0a}
+.chip:focus-visible,.card:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.count{color:var(--mute);font-size:14px;margin:16px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44%),1fr));gap:clamp(12px,2vw,20px);margin-top:16px}
+.card{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;width:100%;font:700 64px/1 Cinzel,serif;font-style:normal;color:var(--gold);background:linear-gradient(160deg,#5a1d14,#1e0a07)}
+.ph.big{border-radius:14px;border:1px solid var(--line);font-size:120px}
+.card div{padding:12px 14px 14px}
+.card b{display:block;font-size:17px;font-weight:600}
+.card span{display:block;color:var(--gold);font-size:13px;margin-top:2px}
+.card em{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:4px}
+.empty{color:var(--mute);padding:24px 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.venues{columns:2 280px;column-gap:40px;margin:24px 0 0;padding:0;list-style:none}
+.venues li{break-inside:avoid;padding:11px 0 11px 22px;border-bottom:1px solid var(--line);position:relative}
+.venues li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.contact{background:var(--brick);text-align:center}
+.contact p{color:#f3dfcf;margin:12px auto 0;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--gold)}
+.btn.solid{background:var(--gold);color:#2a0e0a}
+.phone{font-size:15px;color:#f3dfcf;margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:22px 16px 90px}
+/* artist page */
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:14px}
+.prof{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.prof>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.prof h1{font-size:clamp(34px,5vw,50px)}
+.exph{margin:28px 0 0;font-size:15px;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.venues.one{columns:1;margin-top:8px}
+.prof .role{color:var(--gold);margin-top:8px;font-size:16px}
+.facts{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0}
+.facts dt,.facts dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px;padding-right:22px;white-space:nowrap}
+.facts dd a{color:var(--gold)}
+.bio{margin-top:18px;color:#ead9ca}
+.vids{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:18px}
+.vid{flex:0 0 min(320px,82vw);scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+.vid iframe{display:block;width:100%;height:580px;border:0;background:#fff}
+.vlink{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:9/14;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#4a1a12,#1a0806)}
+.vlink svg{width:58px;height:58px}
+.vnav{display:flex;gap:8px;margin-top:6px}
+.vnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.soon{margin-top:18px;padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.float{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
+@media(max-width:700px){
+  nav{gap:14px;font-size:13px}.brand b{display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chip{flex:none}
+  .prof{grid-template-columns:1fr}.prof>img{max-width:420px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo2.jpg" alt="Hostify logo"><b>HOSTIFY ENTERTAINMENT</b></a>
+  <nav><a href="#artists">Artists 艺人</a><a href="#performed">Performed 演出</a><a href="#contact">Book 预约</a></nav>
+</div></header>
+<main id="app"></main>
+<footer>© Hostify Entertainment · Live band, singers and musicians for corporate events, dinners and celebrations</footer>
+
+<script>
+{
+const WA = "601133322470", PHONE = "011-3332 2470", IG = "bethsheba_thong";
+const LANG = {zh:"Mandarin 华语",yue:"Cantonese 粤语",en:"English 英文",ms:"Malay 马来",hok:"Hokkien 福建",th:"Thai 泰语",jazz:"Jazz 爵士"};
+const ROLE = {vocal:"Vocal 歌手",keys:"Keyboard 键盘",guitar:"Guitar 吉他",bass:"Bass 贝斯",sax:"Saxophone 萨克斯",violin:"Violin 小提琴",drums:"Drums 鼓"};
+// videos: Instagram reel / post links, YouTube links, or our own files like "videos/name-1.mp4" (with a same-name .jpg cover)
+const A = [
+ {id:"bethsheba","exp":["Live performance, Samsung KTS Cellular Regional Dinner", "Opening performance, National Pharmacist Conference Gala Dinner (Marriott Grand Ballroom)", "Opening act, Ambang Merdeka Festival (about 20,000 audience)", "Live band for corporate events", "Parfait Premier Clinic opening event", "Keep Gallery Wedding Studio event", "Stage performance, 泡沫Live Bar", "Performance at The Listening Room", "Resident singer, 东兴吧", "Resident singer, Redang Bay Resort", "1st runner-up and Most Popular Award, JCI Area Central singing competition"],name:"Bethsheba",tag:"Founder",roles:["vocal","keys"],langs:["zh","yue","en","ms"],ig:"bethsheba_thong",
+  videos:["videos/bethsheba-1.mp4","videos/bethsheba-2.mp4","https://www.instagram.com/reel/Dbk8DD-z4Ir/","https://www.instagram.com/reel/Dc05mlczWs4/","https://www.instagram.com/reel/Ddq2WsgTLdz/"]},
+ {id:"jd","exp":["Dreamlive; OLAsia festival", "MusicToday singer programme"],name:"JD",roles:["keys","vocal"],langs:["zh","yue"],ig:"jd_loke",videos:["https://www.instagram.com/reel/De1L349NFpa/"]},
+ {id:"lily","exp":["Corporate show \"荣耀星夜\" with MusicToday LiveBand", "Resident singer, 东兴吧 and other venues", "Jazz improvisation sets with drummer"],name:"Lily",roles:["vocal"],langs:["yue","zh"],ig:"lilywhite_2023",
+  videos:["videos/lily-1.mp4","videos/lily-2.mp4","videos/lily-3.mp4","https://www.instagram.com/reel/Ddl2xuQqIqV/","https://www.instagram.com/reel/Dd3DgX3xMyU/"]},
+ {id:"ivy","exp":["Solo show, PIK J BAR", "Solo concert 《声音日记》 (Twotone)", "Small solo concert", "Original songs on Spotify", "Lead vocalist, Redang Laguna Resort live band"],name:"Ivy",roles:["vocal","guitar"],langs:["zh","yue","en"],ig:"ivychen.asia",videos:["https://www.instagram.com/reel/Dfm9t2TTpPR/","https://www.instagram.com/reel/DfuBzWfv4ja/"]},
+ {id:"norman","exp":["Resident singer, Old House", "Performance at Flo bar", "MusicToday singer programme"],name:"Norman",roles:["vocal"],langs:["zh","yue","en"],ig:"normanlai_",videos:["https://www.instagram.com/reel/DZHwzc-DUUA/","https://www.instagram.com/reel/DUVWMG_kt6l/","https://www.instagram.com/reel/DQjkrh5EmMm/"]},
+ {id:"ivan","exp":["Parfait Premier Clinic opening event", "THE STAR singing competition (VSING)"],name:"Ivan",roles:["vocal"],langs:["zh","hok"],ig:"ivvan7296",videos:["videos/ivan-1.mp4"]},
+ {id:"peggy","exp":["Saturday resident singer, Scotsman Bar", "Resident singer, Femmelead market (with Ancubic Valley)", "VSING MiBar; 泡沫Live stage", "Top 5, 988《全能舞台：开始飞》", "Finalist, MusicToday singer programme", "Live band, events, weddings"],name:"Peggy",roles:["vocal"],langs:["en","jazz","zh"],ig:"pgy_sing",videos:["https://www.instagram.com/reel/De87-G4TbY9/","https://www.instagram.com/reel/DeGeBsMT0UA/"]},
+ {id:"dellson","exp":["Live performance, eslite bookstore opening", "eslite × Eargasm Music", "The Parlour; Laguna Redang; GentingPAL"],name:"Dellson",roles:["vocal","guitar"],langs:["zh","en","yue"],ig:"dellsonfoo",videos:["https://www.instagram.com/reel/DW8FaIfk2_Y/"]},
+ {id:"felix","exp":["New Year saxophone performance, Pavilion Bukit Jalil", "Multiple weddings at Courtyard by Marriott", "Christmas roadshow; Gravit8 market; church Christmas band", "Legato Jazz Club \"Jazz Camp 3.0\" concert", "Saxophone Library concert", "Corporate events, festivals, weddings"],name:"Felix",roles:["sax"],langs:[],ig:"felixfsax",videos:["https://www.instagram.com/reel/DHpDtLgSorn/"]},
+ {id:"ryan","exp":["Resintech 50th Anniversary Annual Dinner", "Ti-Ratana 31st Anniversary Charity Dinner (2,000 guests, Monkey Canopy Grand Hall)", "Guest performer, Cheongsam Arts Competition Grand Final (HGH Convention Centre)", "Teochew Night concert", "《女人善亮拼图 2.0》concert (AMPAC)", "Performance at DPAC", "Valentine's dinner, LUUMA Dining", "Wedding processionals, private family celebrations and birthday parties", "First violin, Absolute Music String Quartet"],name:"Ryan",roles:["violin"],langs:[],ig:"ryanlim_violinist",videos:["https://www.instagram.com/reel/DeyL1d9BqL6/","https://www.instagram.com/reel/DeTgp1Gxttv/"]},
+ {id:"lok","exp":["National Day opening act, Ambang Merdeka Festival (about 20,000 audience, broadcast live)", "Live band, Lions Club charity dinner (fundraiser for NKF)", "Live band, Mid-Autumn float parade festival", "Charity performance at an orphanage", "Hextar World event", "Music event organiser; runs the CTRL ROOM live band community"],name:"Lok",roles:["vocal","guitar"],langs:["zh"],ig:"chuanchean428",videos:["https://www.instagram.com/reel/Deof-IFzj-P/","https://www.instagram.com/reel/DcvNLVFJRZ8/","https://www.instagram.com/reel/DcsXemkTWZ5/","https://www.instagram.com/reel/DcV3OtNBmza/"]},
+ {id:"mey","exp":["Long-term resident singer, Kopi Bar & Co", "Resident singer, 东兴吧", "Live band, Soul MY", "Resident singer, Redang Bay Resort and Tupai Beach Bar", "Corporate show, Guocera Chinese New Year Open House", "Elephant Resort Cafe; Little Bally Cafe; Kech Kitchen"],name:"Mey Than",roles:["vocal","keys"],langs:["zh","yue","en","th"],ig:"amaysingg",videos:["https://www.instagram.com/reel/DfUgH5Hy9uN/","https://www.instagram.com/reel/De6N6W7y0uk/"]},
+ {id:"sam","exp":["Samsung corporate dinner", "Live band for corporate events", "New Year's Eve stage, Palo 101", "Resident singer, 东兴吧", "Charity performance at an orphanage", "Performance at 金马皇宫"],name:"Sam",roles:["vocal"],langs:["yue","zh"],ig:"samyenghoon",videos:["https://www.instagram.com/reel/DTClL3SkqUz/","https://www.instagram.com/reel/DcV3OtNBmza/","https://www.instagram.com/tv/DYJnRnOlBOz/"]},
+ {id:"lucas","exp":["Samsung KTS dinner", "Live band for corporate events", "One-man band (vocals, keys, guitar, bass)", "Performance at 东兴吧"],name:"Lucas Kong",roles:["vocal","keys","guitar","bass"],langs:["yue","zh"],ig:"lucaskong80",videos:["https://www.instagram.com/reel/DgvErGXBFpF/","https://www.instagram.com/reel/DfivjQbz3Cx/"]},
+ {id:"ck","exp":["Resident singer at several venues, including Kopi Bar & Co"],name:"CK",roles:["vocal"],langs:[],ig:"frogooi98",videos:["https://www.instagram.com/reel/De1Z-yXgDX6/","https://www.instagram.com/reel/DcYEivYhzwd/","https://www.instagram.com/reel/DbqIj3Ihqzz/"]},
+ {id:"brandon","exp":["JCI Malaysia singing competition", "Shopee Finance Team Christmas event", "TICEE Finale competition"],name:"Brandon",roles:["vocal"],langs:["zh","yue","en"],ig:"brandon__onn",videos:["videos/brandon-1.mp4"]},
+ {id:"erich","exp":["Live band, residencies, weddings"],name:"Erich",roles:["vocal","keys"],langs:[],ig:"yaperich",videos:["videos/erich-1.mp4","videos/erich-2.mp4"]},
+ {id:"anzon","exp":["Fingerstyle guitar teacher", "Guitar competition", "Rockfest"],name:"Anzon",roles:["guitar"],langs:[],ig:"limoonzheng",videos:["videos/anzon-1.mp4"]},
+ {id:"stanley","exp":["1st runner-up, JCI Malaysia singing competition"],name:"Stanley",roles:["vocal"],langs:[],ig:"xiangxiang002",videos:["videos/stanley-1.mp4"]},
+ {id:"purple","exp":["Released music video \"DELULU\"", "Selected for VIMA ASIA Spotlight \"Asia's Next Stars\"", "UTAR Returns of Golden Hits; Ing Live stage", "Sing-and-dance show at IOI Mall Damansara; Ampang Glasshouse", "vivo brand event; Hard Rock Cafe", "10,000 Instagram followers"],name:"Purple",roles:["vocal"],langs:[],ig:"purplee_yk",videos:["videos/purple-1.mp4","videos/purple-2.mp4","videos/purple-3.mp4","videos/purple-4.mp4"]},
+ {id:"mandy","exp":["Resident singer, Scotsman Bar"],name:"Mandy",roles:["vocal"],langs:[],ig:"mandyxy___",videos:["videos/mandy-1.mp4","videos/mandy-2.mp4"]},
+ {id:"pauline","exp":["Grand Final, AgeLess Voice 声动全城 (Hextar World)", "Sunday live band, Gamuda Walk", "Food festival performance, Aeon Big", "Broadway concert", "Resident singer, 东兴吧"],name:"Pauline",roles:["vocal"],langs:["zh","yue"],ig:"ppl_520",videos:["videos/pauline-1.mp4"]},
+ {id:"summer",name:"Summer",roles:["vocal","keys"],langs:[],ig:"im_summerzz","exp":["Wedding singer-keyboardist (many weddings)","Island resort residency","Event gigs","New Year countdown show","Resident gigs"],videos:["https://www.instagram.com/reel/Dd6l_YGy0DK/","https://www.instagram.com/reel/DdGmxALS5GT/","https://www.instagram.com/reel/DT_RA6ZE_0y/","https://www.instagram.com/reel/DSpudytkkiO/"]},
+ {id:"weng-lam",name:"Weng Lam",roles:["vocal"],langs:[],ig:"wenglam0110","exp":["Top 10 finalist, JCI Malaysia Singing Competition", "Live performances at Soul Voice"],videos:["https://www.instagram.com/reel/DgFyWAQz_cu/","https://www.instagram.com/reel/DfuKkfTqby4/"]},
+ {"id":"esther","exp":["Resident singer", "Street busking", "Market performances (tips donated to an orphanage)"],"name":"Esther","roles":["vocal"],"langs":[],"ig":"heyits_estherr","videos":["https://www.instagram.com/reel/DXZizufExHW/","https://www.instagram.com/reel/DWGiRyeTqjj/","https://www.instagram.com/reel/DWLytm7SHns/"]},
+ {"id":"yu-hang","exp":["Old House singing competition", "Zhejiang University campus stage and \"谁是歌手\" competition", "Resident singer"],"name":"宇航 Yu Hang","roles":["vocal"],"langs":[],"ig":"yuhanghahahaha","videos":["https://www.instagram.com/reel/DdwFleEJbG3/","https://www.instagram.com/reel/DaP72F7pFun/","https://www.instagram.com/reel/Df98Y0NJ-RU/"]},
+ {"id":"simon-yap","name":"Simon","roles":["vocal"],"langs":[],"ig":"__simonyap__","videos":["https://www.instagram.com/reel/DgURQHoMz2m/"]},
+ {"id":"jefferd","exp":[],"name":"Jefferd","roles":["vocal"],"langs":[],"ig":"jefferd","videos":["https://www.instagram.com/reel/Db5muT_S_vY/","https://www.instagram.com/reel/DYo3c5ejxqq/"]},
+ {"id":"nicole","name":"Nicole","roles":["vocal"],"langs":[],"ig":"ilney_","videos":["https://www.instagram.com/reel/DZr0I7jk_Wg/","https://www.instagram.com/reel/DcdsycKDMXg/"]},
+ {"id":"xin-yu","exp":["Performance at Flo bar", "MusicToday singer programme"],"name":"Xin Yu","roles":["vocal"],"langs":[],"ig":"xinyue_1105","videos":["https://www.instagram.com/reel/DcqCPOxDZnz/","https://www.instagram.com/reel/DbX9ku8kt7z/","https://www.instagram.com/reel/DY645mrDHfl/"]},
+ {"id":"gd","exp":["Resident singer, Little Salty Cafe and Maison De Paw"],"name":"GD","roles":["vocal","guitar"],"langs":[],"ig":"justguanda","videos":["https://www.instagram.com/reel/DeEenULglOu/","https://www.instagram.com/reel/DcX70L0JHCs/","https://www.instagram.com/reel/DU8OJzSEvG6gXc6nNdNt49z1AaQqhKTN3UDPW00/"]},
+ {"id":"yee-wei","name":"Yee Wei","roles":["vocal"],"langs":[],"ig":"","videos":["https://www.instagram.com/reel/DfZ51amx4T-/","https://www.instagram.com/reel/DfZ4x0gRqi_/","https://www.instagram.com/reel/DfZ4GAoxEX3/"]},
+ {"id":"dan-mah","exp":["Live band singer with regular monthly gigs", "Singing competitions"],"name":"Dan Mah","roles":["vocal","keys"],"langs":[],"ig":"danosawr","videos":["https://www.instagram.com/reel/DYAS8-MJD8g/","https://www.instagram.com/reel/DO1Yz32Eg88/","https://www.instagram.com/reel/DcMECJlJq3s/"]},
+ {"id":"molly","exp":["Resident singer, Good To See You 好久不见 (Mon–Sat)", "Thursday resident singer, LAZE LIVE", "Weddings and events"],"name":"Mollybiii","roles":["vocal"],"langs":[],"ig":"Mollybiii","videos":["https://www.instagram.com/reel/C-af2AsSv4e/","https://www.instagram.com/reel/DR-llCYk-wo/","https://www.instagram.com/reel/DQB4zJOkx-m/"]},
+ {"id":"hazel-lim","name":"Hazel Lim","roles":["vocal"],"langs":[],"ig":"hazellim27","videos":["https://www.instagram.com/reel/Ddk0VOURntK/"]},
+ {"id":"hui-yin","exp":["Original single launch (eslite × Casio Music); eslite concert", "Solo concert with live band", "\"Mandopop Nights with Hui Yin\" showcase (Fishee Coffee)", "Weddings; Guang Bar stage; residencies", "Original singles on Spotify / Apple Music", "MusicToday singer programme stage at 泡沫Live", "Performance at Metalcube 1008 Cafe & Bistro", "Casio × MusicToday online music competition"],"name":"Hui Yin","roles":["vocal","keys"],"langs":[],"ig":"huiyin57","videos":["https://www.instagram.com/reel/Dege-jljgvB/","https://www.instagram.com/reel/DH-8-VgSlC8/","https://www.instagram.com/reel/DYCPhXzAGXT/"]},
+ {"id":"vanessa","exp":["Weekly gigs", "25,000 Instagram followers"],"name":"Vanessa","roles":["vocal"],"langs":[],"ig":"vanessayoongg","videos":["https://www.instagram.com/reel/DZrIlu4IYpa/"]},
+ {"id":"owen","exp":["Saturday resident singer, The Butcher's Bar", "RnB All Nights Concert", "Member of band icyball", "Welcome party performance"],"name":"Owen","roles":["vocal","guitar","drums","bass"],"langs":[],"ig":"0wen_cny","videos":["https://www.instagram.com/reel/DaOFUFEzgcR/","https://www.instagram.com/reel/DM1sceVRBHO/"]},
+ {"id":"claudelle","exp":["ABRSM Grade 8 piano", "Eze Music Disney Concert", "Old House Solaris singing competition", "Live set at Tipsy Plus One"],"name":"Claudelle","roles":["vocal","keys"],"langs":[],"ig":"delle_music1026","videos":["https://www.instagram.com/reel/DdOvkdKvV6u/","https://www.instagram.com/reel/DcdTIhLosOM/","https://www.instagram.com/reel/DciPhe5v69L/"]},
+ {"id":"ah-ying","name":"Ah Ying","roles":["vocal"],"langs":[],"ig":"gjy111_y","videos":["https://www.instagram.com/reel/Ddo02SpPC9s/","https://www.instagram.com/reel/Ddo1f_SvmWo/","https://www.instagram.com/reel/Ddo2WddSNMS/"]},
+ {"id":"kimberly","exp":["Residency with Hui Yin", "Duet performances with Molly"],"name":"Kimberly","roles":["vocal"],"langs":[],"ig":"KimChiiiSings","videos":["https://www.instagram.com/reel/DdtV5qqAexr/","https://www.instagram.com/reel/DcfvOnkjq-l/","https://www.instagram.com/reel/Dcx6uXTBKkp/"]},
+ {"id":"gabriel-goh","name":"Gabriel Goh","roles":["vocal"],"langs":[],"ig":"tingxhiiiii","videos":["https://www.instagram.com/reel/DezI0bazKi3/","https://www.instagram.com/reel/DezI1WhTGJT/","https://www.instagram.com/reel/DezI225zCwv/"]},
+ {"id":"moon","name":"Moon","roles":["vocal"],"langs":[],"ig":"","videos":["https://www.instagram.com/reel/DZ2HN3_jBIh/","https://www.instagram.com/reel/DKPJfMJyxW0/","https://www.instagram.com/reel/Dc5e3ZuEi73/"]},
+ {"id":"ah-yao","name":"阿尧","roles":["vocal","keys"],"langs":[],"ig":"yaoo_25","videos":["https://www.instagram.com/reel/DeUJOZGgr2N/","https://www.instagram.com/reel/DVn_ZrMDDSx/","https://www.instagram.com/reel/DfOlHbhSVIf/"]},
+ {"id":"jing-en","name":"Jing En","roles":["vocal"],"langs":[],"ig":"","videos":["https://www.instagram.com/reel/Daal01IkTXl/","https://www.instagram.com/reel/DZAf_hQvYyT/"]},
+ {"id":"shanny","exp":["Selected for two international Hokkien singing competitions", "Finalist, MusicToday singer programme", "水立方杯 singing competition", "Resident singer"],"name":"Shanny","roles":["vocal","guitar"],"langs":[],"ig":"sannshanny","videos":["https://www.instagram.com/reel/DYYuRhHTyet/","https://www.instagram.com/reel/DcyFS03grEN/","https://www.instagram.com/reel/DZmwlPxT_Vq/"]},
+ {"id":"jacqueline","exp":["Friday resident singer, Kopi Bar & Co", "Monday resident singer, Dropby BBQ 串門民謠烤吧", "Weddings", "Performed with Dreamlive musicians"],"name":"Jacqueline","roles":["vocal","keys"],"langs":[],"ig":"jacque1ine.c","videos":["https://www.instagram.com/reel/Dc_e0ZJTHMu/","https://www.instagram.com/reel/DcJRgAcz0CK/","https://www.instagram.com/reel/Da4nYsuTG8D/"]},
+ {"id":"lee-yi","name":"Lee Yi","roles":["vocal"],"langs":[],"ig":"ly_hahahaa","videos":["https://www.instagram.com/reel/DdtKpIvzPjx/","https://www.instagram.com/reel/DcioUugk011/","https://www.instagram.com/reel/Dcq9Q0TzDtq/"]},
+{id:"sarah","exp":["Champion, 水立方杯 singing competition", "1st runner-up, 988《全能舞台：开始飞》", "Selected through auditions for the 3rd World Hokkien Singing Competition"],name:"Sarah",roles:["vocal"],langs:["zh","yue"],ig:"sarahhii._",videos:["https://www.instagram.com/reel/DgOvqKBBMk1/","https://www.instagram.com/reel/Df9ImlRqp6v/"]}
+];
+const VENUES = ["Samsung Malaysia KTS Cellular Regional Dinner","Festival Ambang Merdeka 2026","National Pharmacist Conference Gala Dinner 2026","SME Malaysia Opening Performance","Pro One Auto Parts Annual Gathering","Hextar World Merdeka Performance 2026","慈惠中秋花车游行文化节 Mid Autumn Float Parade & Charity Cultural Festival","龙狮文化晚宴","Redang Laguna Resort Liveband","Redang Bay Resort Liveband","泡沫 Livehouse 歌手计划","Luying Retreat Liveband","Old House Malaysia Liveband","Yakitori Scotsman Bar Liveband","东兴吧 Bar Liveband"];
+
+const pic = a => a.photo || `img/${a.id}.jpg`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const roleTxt = a => a.roles.map(r => ROLE[r].split(" ")[0]).join(" · ");
+const langTxt = a => a.langs.map(l => LANG[l].split(" ")[0]).join(" · ");
+// Instagram/YouTube players cannot run inside a Claude preview, so there we show link tiles instead
+const canEmbed = !/claude\.(ai|site)|claudeusercontent|anthropic/.test(location.hostname);
+const app = document.getElementById("app");
+let fRole = "all", fLang = "all";
+
+function embedUrl(u){
+  let m = u.match(/instagram\.com\/(reel|p|tv)\/([\w-]+)/); if (m) return `https://www.instagram.com/${m[1]==="tv"?"p":m[1]}/${m[2]}/embed/`;
+  m = u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/); if (m) return `https://www.youtube.com/embed/${m[1]}`;
+  return null;
+}
+const PLAY = '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="none" stroke="#d4ae5e" stroke-width="2"/><path d="M24 18l18 12-18 12z" fill="#d4ae5e"/></svg>';
+
+function chips(list, cur, key){
+  return list.map(([v,t]) => `<button class="chip" data-${key}="${v}" aria-pressed="${cur===v}">${t}</button>`).join("");
+}
+function home(){
+  const list = A.filter(a => (fRole==="all"||a.roles.includes(fRole)) && (fLang==="all"||a.langs.includes(fLang)));
+  const usedL = Object.keys(LANG).filter(l => A.some(a => a.langs.includes(l)));
+  app.innerHTML = `
+  <section class="hero"><img src="img/logo1.jpg" alt="Hostify Entertainment"><p>Live band, singers and musicians for corporate dinners, gala nights, festivals, bars and private celebrations.<br>企业晚宴 · 庆典活动 · 酒吧驻唱 · 私人派对</p></section>
+  <section class="band" id="artists"><div class="wrap">
+    <h2>Our Artists<small>歌手与乐手</small></h2>
+    <div class="filters">${chips([["all","All 全部"],...Object.entries(ROLE)], fRole, "role")}</div>
+    <p class="count">${list.length} artists</p>
+    <div class="grid">${list.map(a => `<a class="card" href="#${a.id}"><img src="${esc(pic(a))}" alt="${esc(a.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph',textContent:this.alt.slice(0,1)}))"><div><b>${esc(a.name)}</b><span>${roleTxt(a)}</span></div></a>`).join("") || '<p class="empty">No artist matches. 没有符合的艺人。</p>'}</div>
+  </div></section>
+  <section class="band alt" id="performed"><div class="wrap">
+    <h2>Where We Have Performed<small>演出经历</small></h2>
+    <ul class="venues">${VENUES.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>
+  </div></section>
+  <section class="band contact" id="contact"><div class="wrap">
+    <h2>Book an Artist<small style="color:#f3dfcf">预约歌手 / 乐队</small></h2>
+    <p>Tell us your date, event type and the line-up you like. We will reply with a quote.</p>
+    <div class="btns"><a class="btn solid" href="${wa("Hi Hostify, I'd like to book a live band / singer. 你好，我想预约乐队/歌手。")}">WhatsApp us</a><a class="btn" href="https://www.instagram.com/${IG}/">Instagram @${IG}</a></div>
+    <p class="phone">WhatsApp / Call: ${PHONE}</p>
+  </div></section>`;
+}
+function artist(a){
+  const v = a.videos;
+  const tiles = v.map((u,i) => {
+    if (/\.mp4$/i.test(u)) return `<div class="vid"><video src="${esc(u)}" poster="${esc(u.replace(/\.mp4$/i,".jpg"))}" controls playsinline preload="none"></video></div>`;
+    const e = embedUrl(u);
+    return `<div class="vid">${canEmbed && e ? `<iframe src="${esc(e)}" loading="lazy" allowfullscreen title="${esc(a.name)} video ${i+1}"></iframe>` : `<a class="vlink" href="${esc(u)}">${PLAY}<span>Watch video ${i+1}</span></a>`}</div>`;
+  }).join("");
+  app.innerHTML = `<div class="wrap band">
+    <a class="back" href="#artists">← All artists 全部艺人</a>
+    <div class="prof">
+      <img src="${esc(pic(a))}" alt="${esc(a.name)}" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph big',textContent:this.alt.slice(0,1)}))">
+      <div>
+        <h1>${esc(a.name)}</h1>
+        <div class="role">${a.roles.map(r=>ROLE[r]).join(" · ")}${a.tag?` · ${esc(a.tag)}`:""}</div>
+        <dl class="facts">
+          ${a.ig?`<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(a.ig)}/">@${esc(a.ig)}</a></dd>`:""}
+        </dl>
+        ${a.exp&&a.exp.length?`<h3 class="exph">Performed At 演出经历</h3><ul class="venues one">${a.exp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      </div>
+    </div>
+    <h2 style="margin-top:44px">Videos<small>演出视频</small></h2>
+    ${v.length ? `<div class="vids" id="vids">${tiles}</div>${v.length>1?'<div class="vnav"><button data-v="-1" aria-label="Previous">‹</button><button data-v="1" aria-label="Next">›</button></div>':""}` : `<div class="soon">Videos coming soon. 视频整理中。${a.ig?`<br>Meanwhile see <a href="https://www.instagram.com/${esc(a.ig)}/" style="color:var(--gold)">@${esc(a.ig)}</a>`:""}</div>`}
+  </div>
+  <a class="btn solid float" href="${wa(`Hi, I'd like to book ${a.name}. 你好，我想预约 ${a.name}。`)}">WhatsApp · Book ${esc(a.name)}</a>`;
+}
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const a = A.find(x => x.id === h);
+  if (a) { artist(a); window.scrollTo(0,0); document.title = a.name + " · Hostify Entertainment"; return; }
+  if (!app.querySelector("#artists")) home();
+  document.title = "Hostify Entertainment · Artists";
+  if (h) document.getElementById(h)?.scrollIntoView(); else window.scrollTo(0,0);
+}
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.role) { fRole = b.dataset.role; home(); document.getElementById("artists").scrollIntoView(); }
+  else if (b.dataset.lang) { fLang = b.dataset.lang; home(); document.getElementById("artists").scrollIntoView(); }
+  else if (b.dataset.v) { const s = document.getElementById("vids"); s.scrollBy({left: +b.dataset.v * (s.firstElementChild.offsetWidth + 14)}); }
+});
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
